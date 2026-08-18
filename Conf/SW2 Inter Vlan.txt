@@ -1,0 +1,21 @@
+! ==========================================================
+! SW2 - Inter-VLAN Routing Option 1: Separate Interfaces
+! ==========================================================
+! F0/1 connects to R1 F0/0 (Eng), F0/2 connects to R1 F0/1 (Sales)
+! Assumes base VLAN/Trunking config (01_VLAN_Trunking) already applied
+
+enable
+configure terminal
+
+! --- Port to R1 (Eng gateway link) ---
+interface FastEthernet 0/1
+ switchport mode access
+ switchport access vlan 10
+
+! --- Port to R1 (Sales gateway link) ---
+interface FastEthernet 0/2
+ switchport mode access
+ switchport access vlan 20
+
+end
+write memory

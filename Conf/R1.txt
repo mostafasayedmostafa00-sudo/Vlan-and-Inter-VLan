@@ -1,0 +1,28 @@
+! ==========================================================
+! R1 - Inter-VLAN Routing Option 1: Separate Interfaces
+! ==========================================================
+! Requires TWO physical links between R1 and SW2 (F0/0, F0/1)
+
+enable
+configure terminal
+
+! --- Gateway for Eng VLAN (10) ---
+interface FastEthernet 0/0
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+
+! --- Gateway for Sales VLAN (20) ---
+interface FastEthernet 0/1
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+
+end
+write memory
+
+! --- Verification ---
+! ping 10.10.20.1   (from Eng1 PC, should reach R1's Sales interface)
+! ping 10.10.20.10  (from Eng1 PC, should reach Sales1 PC)
+
+! --- Clean-up after testing this option ---
+! interface FastEthernet 0/1
+!  shutdown

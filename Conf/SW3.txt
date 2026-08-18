@@ -1,0 +1,32 @@
+! ============================================
+! SW3 - VTP Client, Trunk & Access Ports
+! ============================================
+
+enable
+configure terminal
+
+! --- Trunk to SW2 ---
+interface gig0/2
+ switchport mode trunk
+ switchport trunk native vlan 199
+
+! --- VTP Client (learns VLANs from SW1 via SW2) ---
+vtp mode client
+vtp domain Flackbox
+
+! --- Access ports for PCs ---
+! SALES1, SALES2 -> VLAN 20
+interface range f0/1 - 2
+ switchport mode access
+ switchport access vlan 20
+
+! ENG3 -> VLAN 10
+interface f0/3
+ switchport mode access
+ switchport access vlan 10
+
+end
+write memory
+
+! Note: VLANs 10, 20, 199 are learned automatically from SW1 via VTP.
+! Do NOT create/edit VLANs manually on SW3.
